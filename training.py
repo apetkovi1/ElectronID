@@ -25,13 +25,13 @@ for idname in cfg["trainings"]:
         feature_cols = cfg["trainings"][idname][training_bin]["variables"]
 
         print("Reading data...")
-        ntuple_dir = join(cfg['ntuple_dir'], cfg['submit_version'])
-        ntuple_file = join(ntuple_dir, 'train.root')
+        ntuple_dir = cfg["ntuple_dir"]
+        ntuple_file = join(ntuple_dir, 'train2022full_11_09.root')
 #        tree = uproot.open(ntuple_file)["ntuplizer/tree"]
         root_file = uproot.open(ntuple_file)
         tree = root_file["ntuplizer/tree"]
 
-        df = tree.pandas.df(feature_cols + ["ele_pt", "scl_eta", "matchedToGenEle", "genNpu"], entrystop=None)
+        df = tree.arrays(feature_cols + ["EleMVACats", "matchedToGenEle", "genNpu"], library="pd")  #df = tree.arrays(feature_cols + ["ele_pt","scl_eta","matchedToGenEle", "genNpu"], library="pd")
 
         df = df.query(cfg["selection_base"])
         df = df.query(cfg["trainings"][idname][training_bin]["cut"])
@@ -80,7 +80,7 @@ for idname in cfg["trainings"]:
 
         print("Saving reduced data frame...")
         # Create a data frame with bdt outputs and kinematics to calculate the working points
-        df_reduced = df.loc[y_test.index, ["ele_pt", "scl_eta", "y", "Summer17ULHZZV1RawVals", "genNpu"]]
+        df_reduced = df.loc[y_test.index, ["EleMVACats", "y", "Summer17ULHZZV1RawVals", "genNpu"]] #df_reduced = df.loc[y_test.index, ["ele_pt", "scl_eta", "y", "Summer17ULHZZV1RawVals", "genNpu"]]
         df_reduced["bdt_score_default"]   = preds_default
         df_reduced["bdt_score_optimized"] = preds_optimized
         df_reduced.to_hdf(join(out_dir,'pt_eta_score.h5'), key='pt_eta_score')

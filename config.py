@@ -14,32 +14,34 @@ cfg = {}
 cfg['ntuplizer_cfg'] = cmssw_base + '/src/RecoEgamma/ElectronIdentification/test/testElectronMVA_cfg.py'
 
 cfg['storage_site'] = 'T3_CH_CERNBOX'
-cfg["submit_version"] = "DY_2017UL_19_03_2021"
+cfg["submit_version"] = "DY_2022_ClusterIso"
+#cfg["submit_version"] = "DY_2022full"
 # Location of CRAB output files
-cfg["crab_output_dir"] = '/store/user/asculac/Egamma/%s' % cfg["submit_version"]
+cfg["crab_output_dir"] = 'RunIISummer20UL18MiniAODv2-106X_upgrade2018_realistic_v16_L1v1_ext1-v1' 
 cfg["crab_output_dir_full"] = "/dpm/in2p3.fr/home/cms/trivcat%s" % cfg["crab_output_dir"]
 # Where to store the ntuples and dmatrices
-cfg["ntuple_dir"] = "/data_CMS/cms/asculac/MVA_trees/Data/EGamma/"
+cfg["ntuple_dir"] = "~/TrainingNtuples/DY_2022_11_09/"
+#cfg["ntuple_dir"] = ""
 #cfg["ntuple_dir"] = "/data_CMS/cms/asculac/MVA_trees/Data/EGamma/"  ------ vrati na ovaj path! prebaci train.root
 cfg['dmatrix_dir'] = "/data_CMS/cms/asculac/MVA_trees/Data/EGamma/" 
 cfg['out_dir'] = "out"
 cfg['cmssw_dir'] = "cmssw"
 
 # The sample used for training and evaluating the xgboost classifier.
-
-cfg["train_eval_sample"] = '/DYJetsToLL_M-50_TuneCP5_13TeV-madgraphMLM-pythia8/RunIISummer20UL17MiniAODv2-106X_mc2017_realistic_v9_ext1-v1/MINIAODSIM'
+cfg["train_eval_sample"] = '/DYJetsToLL_M-50_TuneCP5_13TeV-madgraphMLM-pythia8/RunIISummer20UL18MiniAODv2-106X_upgrade2018_realistic_v16_L1v1_ext1-v1/MINIAODSIM'
 cfg["train_eval_sample_request_name"] = 'DYJetsToLL_M-50_TuneCP5_13TeV-madgraphMLM-pythia8-train'
 
 # The fraction of this sample used for training.
 cfg["train_size"] = 0.75
 
 # The sample used for unbiased testing (performance plots).
-cfg["test_sample"] = '/DYJetsToLL_M-50_TuneCP5_13TeV-madgraphMLM-pythia8/RunIISummer20UL17MiniAODv2-106X_mc2017_realistic_v9_ext1-v1/MINIAODSIM'
+cfg["test_sample"] = '/DYJetsToLL_M-50_TuneCP5_13TeV-madgraphMLM-pythia8/RunIISummer20UL18MiniAODv2-106X_upgrade2018_realistic_v16_L1v1_ext1-v1/MINIAODSIM'
 cfg["test_sample_request_name"] = 'DYJetsToLL_M-50_TuneCP5_13TeV-madgraphMLM-pythia8-test'
 
 cfg["selection_base"] = "genNpu > 1"
 cfg["selection_sig"]  = "matchedToGenEle == 1"
 cfg["selection_bkg"]  = "matchedToGenEle == 0 | matchedToGenEle == 3"
+#cfg["selection_bkg"]  = "isTTbar == 1"
 
 
 ###########
@@ -58,7 +60,8 @@ variables_base = [
 
 variables_ee_only = ["ele_psEoverEraw"]
 
-variables_iso_only = ["ele_pfPhotonIso", "ele_pfChargedHadIso", "ele_pfNeutralHadIso"]
+#variables_iso_only = ["ele_pfPhotonIso", "ele_pfChargedHadIso", "ele_pfNeutralHadIso"]
+variables_iso_only = ["ele_ecalPFClusterIso", "ele_hcalPFClusterIso", "ele_dr03TkSumPt"]
 
 variables_noiso_eb = variables_base
 variables_noiso_ee = variables_base + variables_ee_only
@@ -76,41 +79,41 @@ variables_iso_ee   = variables_noiso_ee + variables_iso_only
 #     - list of variables to use
 
 cfg["trainings"] = {}
-cfg["trainings"]["Summer_17UL_ID_ISO"] = {}
+cfg["trainings"]["Winter_22_ID_ISO"] = {}
 
 # Iso ID
-cfg["trainings"]["Summer_17UL_ID_ISO"]["EB1_5"] = {
-        "cut": "ele_pt < 10. & abs(scl_eta) < 0.800",
+cfg["trainings"]["Winter_22_ID_ISO"]["EB1_5"] = {
+        "cut": "EleMVACats == 0",    #ele_pt < 10. & abs(scl_eta) < 0.800
         "variables": variables_iso_eb,
         "label": r'EB1 5 - 5 < $p_T$ < 10 GeV, ($|\eta| < 0.8$)',
         }
 
-cfg["trainings"]["Summer_17UL_ID_ISO"]["EB2_5"] = {
-        "cut": "ele_pt < 10. & abs(scl_eta) >= 0.800 & abs(scl_eta) < 1.479",
+cfg["trainings"]["Winter_22_ID_ISO"]["EB2_5"] = {
+        "cut": "EleMVACats == 1",  #ele_pt < 10. & abs(scl_eta) >= 0.800 & abs(scl_eta) < 1.479
         "variables": variables_iso_eb,
         "label": r'EB2 5 - 5 < $p_T$ < 10 GeV, ($|\eta| > 0.8$)',
         }
 
-cfg["trainings"]["Summer_17UL_ID_ISO"]["EB1_10"] = {
-        "cut": "ele_pt >= 10. & abs(scl_eta) < 0.800",
+cfg["trainings"]["Winter_22_ID_ISO"]["EB1_10"] = {
+        "cut": "EleMVACats == 3",   #ele_pt >= 10. & abs(scl_eta) < 0.800
         "variables": variables_iso_eb,
         "label": r'EB1 10 - $p_T$ > 10 GeV, ($|\eta| < 0.8$)',
         }
 
-cfg["trainings"]["Summer_17UL_ID_ISO"]["EB2_10"] = {
-        "cut": "ele_pt >= 10. & abs(scl_eta) >= 0.800 & abs(scl_eta) < 1.479",
+cfg["trainings"]["Winter_22_ID_ISO"]["EB2_10"] = {
+        "cut": "EleMVACats == 4",    #ele_pt >= 10. & abs(scl_eta) >= 0.800 & abs(scl_eta) < 1.479
         "variables": variables_iso_eb,
         "label": r'EB2 10 - $p_T$ > 10 GeV, ($|\eta| > 0.8$)',
         }
 
-cfg["trainings"]["Summer_17UL_ID_ISO"]["EE_5"] = {
-        "cut": "ele_pt < 10. & abs(scl_eta) >= 1.479",
+cfg["trainings"]["Winter_22_ID_ISO"]["EE_5"] = {
+        "cut": "EleMVACats == 2",     #ele_pt < 10. & abs(scl_eta) >= 1.479
         "variables": variables_iso_ee,
         "label": r'EE 5 - 5 < $p_T$ < 10 GeV',
         }
 
-cfg["trainings"]["Summer_17UL_ID_ISO"]["EE_10"] = {
-        "cut": "ele_pt >= 10. & abs(scl_eta) >= 1.479",
+cfg["trainings"]["Winter_22_ID_ISO"]["EE_10"] = {
+        "cut": "EleMVACats == 5",     #ele_pt >= 10. & abs(scl_eta) >= 1.479
         "variables": variables_iso_ee,
         "label": r'EE 10 - $p_T$ > 10 GeV',
         }
@@ -133,7 +136,7 @@ cfg["trainings"]["Summer_17UL_ID_ISO"]["EE_10"] = {
 #wp80_target = []
 
 cfg["working_points"] = {}
-cfg["working_points"]["Summer_17UL_ID_ISO"] = {}
+cfg["working_points"]["Winter_22_ID_ISO"] = {}
 
 #cfg["working_points"]["Fall17NoIsoV2"]["mvaEleID-Fall17-noIso-V2-wp90"] = {
 #        "categories": ["EB1_5", "EB2_5", "EE_5", "EB1_10", "EB2_10", "EE_10"],
@@ -181,7 +184,7 @@ cfg["working_points"]["Summer_17UL_ID_ISO"] = {}
 #        "match_boundary": True
 #        }
 
-cfg["working_points"]["Summer_17UL_ID_ISO"]["mvaEleID-Summer17UL-ID-ISO-HZZ"] = {
+cfg["working_points"]["Winter_22_ID_ISO"]["mvaEleID-Winter22-ID-ISO-HZZ"] = {
     "type":           "constant_cut_sig_eff_targets",
     "categories": ["EB1_5", "EB2_5", "EE_5", "EB1_10", "EB2_10", "EE_10"],
     #"targets":        [0.8104, 0.793, 0.7297, 0.971, 0.963, 0.957],
@@ -195,11 +198,18 @@ cfg["working_points"]["Summer_17UL_ID_ISO"]["mvaEleID-Summer17UL-ID-ISO-HZZ"] = 
 #####################
 
 cfg["cmssw_cff"] = {}
-cfg["cmssw_cff"]["Summer_17UL_ID_ISO"] = {}
+cfg["cmssw_cff"]["Winter_22_ID_ISO"] = {}
 
-cfg["cmssw_cff"]["Summer_17UL_ID_ISO"] = {
-        "producer_config_name": "mvaEleID_Summer17UL_ID_ISO_BO_producer_config",
-        "file_name": "mvaElectronID_Summer17UL_ID_ISO_BO_cff.py",
-        "mvaTag": "Summer17ULIdIsoBo",
-        "mvaClassName": "ElectronMVAEstimatorRun2",
+cfg["cmssw_cff"]["Winter_22_ID_ISO"] = {
+        "producer_config_name": "mvaEleID_Winter22_ID_ISO_BO_producer_config",
+        "file_name": "mvaElectronID_Winter22_ID_ISO_BO_cff.py",
+        "mvaTag": "Winter22IdIsoBo",
+        "mvaClassName": "ElectronMVAEstimatorRun3",
         }
+
+#EB1_5     0
+#EB2_5     1
+#EE_5      2
+#EB1_10    3
+#EB2_10    4
+#EE_10     5

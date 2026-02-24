@@ -1,0 +1,12 @@
+executable  = LaunchTraining.sh
+universe    = vanilla
+output      = output.out
+error       = error.err
+log         = log.log
+transfer_input_files = /cvmfs/cms.cern.ch/slc7_amd64_gcc700/external/python3/3.6.4, training.py, config.py, train.root
+
+T3Queue = short 
+WNTag=el7
+include : /opt/exp_soft/cms/t3/t3queue |
+
+queue

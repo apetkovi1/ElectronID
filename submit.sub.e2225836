@@ -1,0 +1,8 @@
+/var/lib/condor/execute/dir_18450/condor_exec.exe: line 1: executable: command not found
+/var/lib/condor/execute/dir_18450/condor_exec.exe: line 2: universe: command not found
+/var/lib/condor/execute/dir_18450/condor_exec.exe: line 3: output: command not found
+/var/lib/condor/execute/dir_18450/condor_exec.exe: line 4: error: command not found
+/var/lib/condor/execute/dir_18450/condor_exec.exe: line 5: log: command not found
+/var/lib/condor/execute/dir_18450/condor_exec.exe: line 7: T3Queue: command not found
+/var/lib/condor/execute/dir_18450/condor_exec.exe: line 9: include: command not found
+/var/lib/condor/execute/dir_18450/condor_exec.exe: line 11: queue: command not found

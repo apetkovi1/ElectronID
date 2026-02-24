@@ -126,7 +126,7 @@ if ROC:
 
          print("processing {0} {1}...".format(location, ptrange))
 
-         h5_file = h5_dir + "/Autumn_18_ID_ISO/" + location + "_" + ptrange + '/pt_eta_score.h5'
+         h5_file = h5_dir + "/Summer_17UL_ID_ISO/" + location + "_" + ptrange + '/pt_eta_score.h5'
             
          df = load_df(h5_file)
 

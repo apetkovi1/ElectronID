@@ -49,13 +49,13 @@ if __name__ == '__main__':
     config.Data.unitsPerJob   = 8
 
     if args.train:
-        config.Data.outLFNDirBase = '%s/%s/' % (mainOutputDir,'train_eval')
+        config.Data.outputDatasetTag = mainOutputDir #changed
         config.Data.inputDataset    = cfg["train_eval_sample"]
         config.General.requestName  = cfg["train_eval_sample_request_name"]
         submit(config)
 
     if args.test:
-        config.Data.outLFNDirBase = '%s/%s/' % (mainOutputDir,'test')
+        config.Data.outputDatasetTag = mainOutputDir   #changed
         config.Data.inputDataset    = cfg["test_sample"]
         config.General.requestName  = cfg["test_sample_request_name"]
         submit(config)
